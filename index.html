@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Md. Abir Hossain Shihab — Legal Scholar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #080d1a;
+    --navy2: #0e1529;
+    --navy3: #141d35;
+    --gold: #c9a84c;
+    --gold2: #e8c96d;
+    --gold3: #f5e4a8;
+    --cream: #f0ead8;
+    --cream2: #d4c9ac;
+    --muted: #8a8070;
+    --line: rgba(201,168,76,0.2);
+    --line2: rgba(201,168,76,0.08);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--navy); color: var(--cream); font-family: 'Jost', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(8,13,26,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line2);
+    transition: padding 0.3s;
+  }
+  nav.scrolled { padding: 0.8rem 4rem; }
+  .nav-logo { font-family: 'Cinzel', serif; font-size: 0.85rem; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cream2); text-decoration: none; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--gold2); }
+  .nav-toggle { display: none; flex-direction: column; gap: 4px; cursor: pointer; }
+  .nav-toggle span { width: 22px; height: 1px; background: var(--cream); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 4rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 40%, rgba(201,168,76,0.06) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(20,29,53,0.8) 0%, transparent 50%);
+  }
+  .hero-lines {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 79px, var(--line2) 80px);
+  }
+  .hero-content { position: relative; max-width: 900px; }
+  .hero-eyebrow {
+    font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.3em;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+    opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-eyebrow::before { content: ''; width: 40px; height: 1px; background: var(--gold); }
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif; font-size: clamp(3.5rem, 7vw, 6rem);
+    font-weight: 300; line-height: 1.05; letter-spacing: -0.01em;
+    margin-bottom: 0.3rem;
+    opacity: 0; animation: fadeUp 0.9s 0.4s forwards;
+  }
+  .hero-name em { font-style: italic; color: var(--gold2); }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif; font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+    font-weight: 300; color: var(--cream2); letter-spacing: 0.05em;
+    margin-bottom: 2.5rem;
+    opacity: 0; animation: fadeUp 0.9s 0.6s forwards;
+  }
+  .hero-desc {
+    max-width: 580px; font-size: 0.9rem; line-height: 1.9; color: var(--muted);
+    margin-bottom: 3rem;
+    opacity: 0; animation: fadeUp 0.9s 0.8s forwards;
+  }
+  .hero-cta {
+    display: flex; gap: 1.2rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.9s 1s forwards;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.75rem 2rem; font-family: 'Jost', sans-serif;
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s; text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--gold); color: var(--navy);
+    border: 1px solid var(--gold);
+  }
+  .btn-primary:hover { background: var(--gold2); border-color: var(--gold2); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--cream); border: 1px solid var(--line);
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold2); }
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 4rem;
+    display: flex; align-items: center; gap: 0.8rem;
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted);
+    opacity: 0; animation: fadeUp 0.9s 1.4s forwards;
+  }
+  .scroll-line { width: 50px; height: 1px; background: var(--muted); position: relative; overflow: hidden; }
+  .scroll-line::after { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: var(--gold); animation: scrollPulse 2s 2s infinite; }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--navy2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    padding: 2.5rem 4rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
+  }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; color: var(--gold2); display: block; }
+  .stat-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-top: 0.3rem; }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 4rem; }
+  .section-header { margin-bottom: 4rem; }
+  .section-tag { font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1rem; }
+  .section-tag::after { content: ''; flex: 1; max-width: 60px; height: 1px; background: var(--gold); }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; line-height: 1.2; }
+  .section-title em { font-style: italic; color: var(--gold2); }
+
+  /* ── ABOUT ── */
+  #about { background: var(--navy); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; align-items: start; }
+  .about-left { position: sticky; top: 6rem; }
+  .about-avatar {
+    width: 100%; aspect-ratio: 3/4; background: var(--navy3);
+    border: 1px solid var(--line); position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-monogram {
+    font-family: 'Cormorant Garamond', serif; font-size: 8rem; font-weight: 300;
+    color: var(--gold); opacity: 0.3; line-height: 1;
+  }
+  .about-avatar::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, transparent 60%, rgba(201,168,76,0.08));
+  }
+  .about-contact { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.6rem; }
+  .contact-item { display: flex; align-items: center; gap: 0.8rem; font-size: 0.8rem; color: var(--cream2); }
+  .contact-icon { width: 18px; color: var(--gold); font-size: 0.9rem; }
+  .about-right .lead {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 300;
+    line-height: 1.7; color: var(--cream2); margin-bottom: 2rem;
+  }
+  .about-right p { font-size: 0.88rem; line-height: 1.9; color: var(--muted); margin-bottom: 1.2rem; }
+  .research-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
+  .tag {
+    padding: 0.4rem 1rem; border: 1px solid var(--line);
+    font-size: 0.7rem; letter-spacing: 0.1em; color: var(--gold2);
+    font-family: 'Cinzel', serif;
+  }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--navy2); }
+  .timeline { position: relative; padding-left: 3rem; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--line); }
+  .timeline-item { position: relative; margin-bottom: 3.5rem; }
+  .timeline-item::before {
+    content: ''; position: absolute; left: -3rem; top: 0.4rem;
+    width: 9px; height: 9px; background: var(--gold); border-radius: 50%;
+    box-shadow: 0 0 0 4px var(--navy2), 0 0 0 5px var(--gold);
+  }
+  .timeline-period { font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.2em; color: var(--gold); margin-bottom: 0.5rem; }
+  .timeline-degree { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 300; margin-bottom: 0.3rem; }
+  .timeline-inst { font-size: 0.85rem; color: var(--cream2); margin-bottom: 0.8rem; }
+  .timeline-detail { font-size: 0.8rem; color: var(--muted); line-height: 1.7; }
+  .timeline-cgpa { display: inline-block; margin-top: 0.5rem; padding: 0.25rem 0.8rem; border: 1px solid var(--gold); font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.1em; color: var(--gold2); }
+
+  /* ── RESEARCH ── */
+  #research { background: var(--navy); }
+  .research-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5px; }
+  .research-card {
+    background: var(--navy2); padding: 2.5rem;
+    border: 1px solid var(--line2); transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .research-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transform: scaleX(0); transition: transform 0.4s;
+  }
+  .research-card:hover::before { transform: scaleX(1); }
+  .research-card:hover { background: var(--navy3); }
+  .rc-type { font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.2em; color: var(--gold); margin-bottom: 1rem; }
+  .rc-title { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 400; line-height: 1.5; margin-bottom: 1rem; color: var(--cream); }
+  .rc-desc { font-size: 0.8rem; line-height: 1.8; color: var(--muted); }
+  .rc-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.2rem; }
+  .rc-tag { font-size: 0.65rem; padding: 0.2rem 0.6rem; background: rgba(201,168,76,0.08); color: var(--gold2); letter-spacing: 0.05em; }
+  .ongoing-badge { display: inline-block; padding: 0.2rem 0.7rem; background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.3); font-size: 0.6rem; letter-spacing: 0.15em; color: var(--gold); margin-bottom: 0.8rem; }
+
+  /* ── ACHIEVEMENTS ── */
+  #achievements { background: var(--navy2); }
+  .ach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+  .ach-card {
+    padding: 1.8rem; border: 1px solid var(--line2); transition: all 0.3s;
+    display: flex; flex-direction: column; gap: 0.8rem;
+  }
+  .ach-card:hover { border-color: var(--gold); background: rgba(201,168,76,0.04); }
+  .ach-year { font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.2em; color: var(--gold); }
+  .ach-title { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 400; color: var(--cream); }
+  .ach-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.7; }
+  .ach-highlight { color: var(--gold2); font-weight: 500; }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--navy); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 2rem; }
+  .skill-group h3 { font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.2em; color: var(--gold); margin-bottom: 1.2rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--line2); }
+  .skill-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .skill-list li { font-size: 0.82rem; color: var(--cream2); display: flex; align-items: center; gap: 0.6rem; }
+  .skill-list li::before { content: ''; width: 4px; height: 4px; background: var(--gold); border-radius: 50%; flex-shrink: 0; }
+
+  /* ── CERTIFICATIONS ── */
+  #certifications { background: var(--navy2); }
+  .cert-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+  .cert-item {
+    padding: 1.4rem 1.8rem; border: 1px solid var(--line2);
+    display: flex; align-items: flex-start; gap: 1rem; transition: all 0.3s;
+  }
+  .cert-item:hover { border-color: rgba(201,168,76,0.4); }
+  .cert-dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; margin-top: 0.4rem; flex-shrink: 0; }
+  .cert-body {}
+  .cert-title { font-size: 0.85rem; color: var(--cream); line-height: 1.4; margin-bottom: 0.3rem; }
+  .cert-org { font-size: 0.72rem; color: var(--gold2); font-family: 'Cinzel', serif; letter-spacing: 0.1em; }
+  .cert-date { font-size: 0.7rem; color: var(--muted); margin-top: 0.2rem; }
+
+  /* ── ACTIVITIES ── */
+  #activities { background: var(--navy); }
+  .act-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1px; }
+  .act-item {
+    background: var(--navy2); padding: 2rem 1.8rem; transition: background 0.3s;
+    border: 1px solid var(--line2);
+  }
+  .act-item:hover { background: var(--navy3); }
+  .act-role { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 400; color: var(--cream); margin-bottom: 0.4rem; }
+  .act-org { font-size: 0.78rem; color: var(--gold2); margin-bottom: 0.3rem; }
+  .act-period { font-size: 0.7rem; color: var(--muted); font-family: 'Cinzel', serif; letter-spacing: 0.1em; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--navy2); text-align: center; }
+  .contact-inner { max-width: 600px; margin: 0 auto; }
+  .contact-inner .section-tag { justify-content: center; }
+  .contact-inner .section-tag::after { display: none; }
+  .contact-inner .section-tag::before { content: ''; flex: 1; max-width: 60px; height: 1px; background: var(--gold); }
+  .contact-tagline { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 300; color: var(--cream2); margin: 1.5rem 0 2.5rem; line-height: 1.8; }
+  .contact-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-size: 0.78rem; color: var(--cream2); text-decoration: none;
+    padding: 0.8rem 1.5rem; border: 1px solid var(--line);
+    transition: all 0.3s; letter-spacing: 0.05em;
+  }
+  .contact-link:hover { border-color: var(--gold); color: var(--gold2); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy); border-top: 1px solid var(--line2);
+    padding: 2rem 4rem; display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.72rem; color: var(--muted); letter-spacing: 0.05em;
+  }
+  footer span { font-family: 'Cinzel', serif; color: var(--gold); }
+
+  /* ── DIVIDER ── */
+  .gold-divider { height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 0; opacity: 0.3; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes scrollPulse { 0% { left: -100%; } 100% { left: 100%; } }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s, transform 0.7s; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    nav.scrolled { padding: 0.7rem 1.5rem; }
+    .nav-links { display: none; }
+    .nav-links.open { display: flex; flex-direction: column; gap: 1rem; position: absolute; top: 100%; left: 0; right: 0; background: var(--navy2); padding: 1.5rem; border-bottom: 1px solid var(--line); }
+    .nav-toggle { display: flex; }
+    #hero, section { padding: 4rem 1.5rem; }
+    #hero { padding-top: 6rem; }
+    .hero-scroll { left: 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-left { position: static; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); padding: 2rem 1.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav id="navbar">
+  <div class="nav-logo">A. H. Shihab</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-toggle" id="navToggle" onclick="document.getElementById('navLinks').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Legal Scholar &amp; Researcher</p>
+    <h1 class="hero-name">Md. Abir<br>Hossain <em>Shihab</em></h1>
+    <p class="hero-title">LL.M. Candidate · International Law · Bangladesh</p>
+    <p class="hero-desc">An academically oriented law graduate with a strong commitment to legal scholarship, research, and higher legal education. Specialising in International Refugee Law, Human Rights, and Humanitarian Law.</p>
+    <div class="hero-cta">
+      <a href="#research" class="btn btn-primary">View Research</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat reveal">
+    <span class="stat-num">3.81</span>
+    <span class="stat-label">LL.M. CGPA / 4.00</span>
+  </div>
+  <div class="stat reveal reveal-delay-1">
+    <span class="stat-num">9th</span>
+    <span class="stat-label">Stetson Moot Oralist Rank</span>
+  </div>
+  <div class="stat reveal reveal-delay-2">
+    <span class="stat-num">5+</span>
+    <span class="stat-label">Research Projects</span>
+  </div>
+  <div class="stat reveal reveal-delay-3">
+    <span class="stat-num">10+</span>
+    <span class="stat-label">Certifications</span>
+  </div>
+</div>
+
+<div class="gold-divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-left reveal">
+      <div class="about-avatar">
+        <span class="about-monogram">AHS</span>
+      </div>
+      <div class="about-contact">
+        <div class="contact-item">
+          <span class="contact-icon">✉</span>
+          <span>ahossainshihab@gmail.com</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">✆</span>
+          <span>+880 1726 422 900</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">⌖</span>
+          <span>Trishal, Mymensingh, Bangladesh</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">⊞</span>
+          <span>Apprentice Advocate, Dhaka Bar</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="section-header">
+        <p class="section-tag">Profile</p>
+        <h2 class="section-title">A Scholar at the<br><em>Intersection of Law</em></h2>
+      </div>
+      <p class="lead reveal">Dedicated to advancing the frontiers of international law through rigorous doctrinal and socio-legal research, with a particular focus on refugee protection and human rights.</p>
+      <p class="reveal">Currently completing a Master of Laws at Jatiya Kabi Kazi Nazrul Islam University, where his thesis examines the role of regional human rights courts in developing international refugee law beyond the 1951 Convention.</p>
+      <p class="reveal">A Quarterfinalist at the prestigious Stetson International Environmental Moot Court Competition 2025–26, ranking 9th as an oralist and 5th in team standings — a testament to his advocacy and analytical acumen.</p>
+      <p class="reveal">Beyond academics, he serves as Apprentice Advocate at the Dhaka Bar Association and actively leads co-curricular initiatives including the university Chess Club and Moot Court Society.</p>
+      <div class="research-tags reveal">
+        <span class="tag">Refugee Law</span>
+        <span class="tag">Human Rights</span>
+        <span class="tag">Humanitarian Law</span>
+        <span class="tag">Environmental Law</span>
+        <span class="tag">Law of the Sea</span>
+        <span class="tag">Legal Research</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header reveal">
+    <p class="section-tag">Academic Formation</p>
+    <h2 class="section-title">Education &amp;<br><em>Qualifications</em></h2>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <p class="timeline-period">Feb 2025 — Jan 2026</p>
+      <h3 class="timeline-degree">Master of Laws (LL.M)</h3>
+      <p class="timeline-inst">Jatiya Kabi Kazi Nazrul Islam University, Trishal, Mymensingh</p>
+      <p class="timeline-detail">Courses: International Environmental Law · International Human Rights Law · International Refugee Law · International Humanitarian Law · International Law of the Sea</p>
+      <p class="timeline-detail" style="margin-top:0.6rem;font-style:italic;color:var(--cream2);">Thesis: Beyond the 1951 Refugee Convention: The Role of Regional Human Rights Courts in the Development of International Refugee Law</p>
+      <span class="timeline-cgpa">CGPA: 3.81 / 4.00 · 1st Semester</span>
+    </div>
+    <div class="timeline-item reveal">
+      <p class="timeline-period">Feb 2020 — Nov 2024</p>
+      <h3 class="timeline-degree">Bachelor of Laws (LL.B)</h3>
+      <p class="timeline-inst">Jatiya Kabi Kazi Nazrul Islam University, Trishal, Mymensingh</p>
+      <p class="timeline-detail">Merit-Based Scholarship holder in 3rd and Final Year. Awarded the Tapan Bihari Naag Scholarship 2025 in recognition of outstanding academic performance.</p>
+      <span class="timeline-cgpa">CGPA: 3.58 / 4.00</span>
+    </div>
+    <div class="timeline-item reveal">
+      <p class="timeline-period">July 2016 — April 2019</p>
+      <h3 class="timeline-degree">Higher Secondary Certificate (HSC)</h3>
+      <p class="timeline-inst">Sirajganj Government College, Sirajganj · Rajshahi Board · Science</p>
+      <span class="timeline-cgpa">GPA: 4.75 / 5.00</span>
+    </div>
+    <div class="timeline-item reveal">
+      <p class="timeline-period">Jan 2011 — Feb 2016</p>
+      <h3 class="timeline-degree">Secondary School Certificate (SSC)</h3>
+      <p class="timeline-inst">Jalshuka Mojahar Ali Memorial High School, Dhunat, Bogura · Rajshahi Board · Science</p>
+      <span class="timeline-cgpa">GPA: 5.00 / 5.00 · Perfect Score</span>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="section-header reveal">
+    <p class="section-tag">Scholarly Work</p>
+    <h2 class="section-title">Research &amp;<br><em>Publications</em></h2>
+  </div>
+  <div class="research-grid">
+    <div class="research-card reveal">
+      <p class="rc-type">LL.M. Thesis · 2025–2026</p>
+      <h3 class="rc-title">Beyond the 1951 Refugee Convention: The Role of Regional Human Rights Courts in the Development of International Refugee Law</h3>
+      <p class="rc-desc">Examines the jurisprudence of the ECtHR, IACtHR, and ACtHPR and how these regional mechanisms strengthen refugee protection through non-refoulement and procedural safeguards beyond the 1951 Convention.</p>
+      <div class="rc-tags">
+        <span class="rc-tag">Refugee Law</span>
+        <span class="rc-tag">ECtHR</span>
+        <span class="rc-tag">Non-refoulement</span>
+        <span class="rc-tag">Regional Courts</span>
+      </div>
+    </div>
+    <div class="research-card reveal reveal-delay-1">
+      <p class="rc-type">LL.B. Thesis</p>
+      <h3 class="rc-title">Safeguarding Justice: Call for a Robust Witness Protection Regime in Bangladesh</h3>
+      <p class="rc-desc">Advocates for a comprehensive witness protection framework in Bangladesh, analysing the critical gaps in the existing legal infrastructure and proposing reform measures.</p>
+      <div class="rc-tags">
+        <span class="rc-tag">Criminal Law</span>
+        <span class="rc-tag">Bangladesh</span>
+        <span class="rc-tag">Justice Reform</span>
+      </div>
+    </div>
+    <div class="research-card reveal reveal-delay-2">
+      <p class="ongoing-badge">Ongoing</p>
+      <p class="rc-type">Research Project</p>
+      <h3 class="rc-title">Public Participation in Environmental Governance: Enhancing EIA Efficacy for Sustainable Development in Bangladesh</h3>
+      <p class="rc-desc">Investigates the effectiveness of Environmental Impact Assessment processes in Bangladesh, focusing on public participation as a mechanism for better environmental governance and sustainable development outcomes.</p>
+      <div class="rc-tags">
+        <span class="rc-tag">Environmental Law</span>
+        <span class="rc-tag">EIA</span>
+        <span class="rc-tag">Public Participation</span>
+        <span class="rc-tag">Sustainability</span>
+      </div>
+    </div>
+    <div class="research-card reveal reveal-delay-3">
+      <p class="rc-type">Field Research · 2nd Year</p>
+      <h3 class="rc-title">Issues and Challenges of Child Labour: A Survey on Hotels, Restaurants and Retail Stores of Trishal Upazila</h3>
+      <p class="rc-desc">Empirical survey examining child labour practices across commercial establishments in Trishal Upazila, Mymensingh District, identifying key socio-legal challenges.</p>
+      <div class="rc-tags">
+        <span class="rc-tag">Child Rights</span>
+        <span class="rc-tag">Labour Law</span>
+        <span class="rc-tag">Field Research</span>
+      </div>
+    </div>
+    <div class="research-card reveal">
+      <p class="rc-type">Field Research · 3rd Year</p>
+      <h3 class="rc-title">The Role of Concerned Authorities Under the Children Act, 2013: Law and Practice in Mymensingh District</h3>
+      <p class="rc-desc">Comparative study of the legislative framework and its practical implementation, assessing the institutional actors designated under the Children Act 2013 in Mymensingh.</p>
+      <div class="rc-tags">
+        <span class="rc-tag">Children Act</span>
+        <span class="rc-tag">Bangladesh</span>
+        <span class="rc-tag">Socio-Legal</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-header reveal">
+    <p class="section-tag">Recognition</p>
+    <h2 class="section-title">Awards &amp;<br><em>Achievements</em></h2>
+  </div>
+  <div class="ach-grid">
+    <div class="ach-card reveal">
+      <p class="ach-year">February 2026</p>
+      <h3 class="ach-title">Stetson International Environmental Moot Court Competition</h3>
+      <p class="ach-desc"><span class="ach-highlight">Quarterfinalist</span>, 2nd Bangladesh Qualifying Rounds 2025–26. Oralist Ranking: <span class="ach-highlight">9th</span>. Team Ranking: <span class="ach-highlight">5th</span>. Memorial Ranking: 5th.</p>
+    </div>
+    <div class="ach-card reveal reveal-delay-1">
+      <p class="ach-year">2025</p>
+      <h3 class="ach-title">Tapan Bihari Naag Scholarship</h3>
+      <p class="ach-desc">Awarded in recognition of <span class="ach-highlight">strong academic performance</span> during the Bachelor of Laws (LL.B.) programme.</p>
+    </div>
+    <div class="ach-card reveal reveal-delay-2">
+      <p class="ach-year">April 2025</p>
+      <h3 class="ach-title">Intra-Department Moot Court Competition</h3>
+      <p class="ach-desc">Awarded <span class="ach-highlight">Spirit of The Moot</span> — recognising exceptional advocacy spirit and sportsmanship.</p>
+    </div>
+    <div class="ach-card reveal reveal-delay-3">
+      <p class="ach-year">May 2025</p>
+      <h3 class="ach-title">3rd Research Fair, JKKNIU</h3>
+      <p class="ach-desc"><span class="ach-highlight">1st Runner-up</span> at the university's annual research fair, demonstrating research excellence across disciplines.</p>
+    </div>
+    <div class="ach-card reveal">
+      <p class="ach-year">December 2025</p>
+      <h3 class="ach-title">Victory Day Literary Competition</h3>
+      <p class="ach-desc"><span class="ach-highlight">1st Place in Essay Writing</span> — Bidrohi Hall, JKKNIU. Recognised for excellence in academic and creative writing.</p>
+    </div>
+    <div class="ach-card reveal reveal-delay-1">
+      <p class="ach-year">2020–2024</p>
+      <h3 class="ach-title">Merit-Based Academic Scholarship</h3>
+      <p class="ach-desc">Awarded for <span class="ach-highlight">3rd Year and Final Year</span> of the LL.B. programme at JKKNIU in recognition of academic excellence.</p>
+    </div>
+    <div class="ach-card reveal reveal-delay-2">
+      <p class="ach-year">March 2022</p>
+      <h3 class="ach-title">Chess Champion</h3>
+      <p class="ach-desc">Champion at the <span class="ach-highlight">Sports Week, Faculty of Law, JKKNIU</span> — combining intellectual rigour on and off the chessboard.</p>
+    </div>
+    <div class="ach-card reveal reveal-delay-3">
+      <p class="ach-year">October 2015</p>
+      <h3 class="ach-title">Barrister Scholarship</h3>
+      <p class="ach-desc"><span class="ach-highlight">3rd rank</span> among 200+ candidates in Dhunat Upazilla — an early mark of academic distinction.</p>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header reveal">
+    <p class="section-tag">Competencies</p>
+    <h2 class="section-title">Skills &amp;<br><em>Expertise</em></h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-group reveal">
+      <h3>Legal Skills</h3>
+      <ul class="skill-list">
+        <li>Doctrinal Legal Research</li>
+        <li>Socio-Legal Research</li>
+        <li>Academic & Legal Writing</li>
+        <li>Moot Court Advocacy</li>
+        <li>Oral Argumentation</li>
+        <li>Memorial Drafting</li>
+      </ul>
+    </div>
+    <div class="skill-group reveal reveal-delay-1">
+      <h3>Research Tools</h3>
+      <ul class="skill-list">
+        <li>Zotero</li>
+        <li>Mendeley</li>
+        <li>SPSS (Statistical Analysis)</li>
+        <li>Legal Databases</li>
+        <li>Qualitative Analysis</li>
+      </ul>
+    </div>
+    <div class="skill-group reveal reveal-delay-2">
+      <h3>Digital & Design</h3>
+      <ul class="skill-list">
+        <li>Adobe Photoshop</li>
+        <li>Adobe Illustrator</li>
+        <li>Canva</li>
+        <li>Graphic Design</li>
+        <li>Visual Communication</li>
+      </ul>
+    </div>
+    <div class="skill-group reveal reveal-delay-3">
+      <h3>Productivity</h3>
+      <ul class="skill-list">
+        <li>MS Word (Advanced)</li>
+        <li>MS Excel</li>
+        <li>MS PowerPoint</li>
+        <li>Content Development</li>
+        <li>Academic Presentation</li>
+      </ul>
+    </div>
+    <div class="skill-group reveal">
+      <h3>Languages</h3>
+      <ul class="skill-list">
+        <li>Bengali (Native)</li>
+        <li>English (Advanced)</li>
+        <li>Hindi (Conversational)</li>
+      </ul>
+    </div>
+    <div class="skill-group reveal reveal-delay-1">
+      <h3>Leadership</h3>
+      <ul class="skill-list">
+        <li>Team Leadership</li>
+        <li>Event Organisation</li>
+        <li>Student Mentorship</li>
+        <li>Campus Ambassador</li>
+        <li>Volunteer Coordination</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-header reveal">
+    <p class="section-tag">Professional Development</p>
+    <h2 class="section-title">Training &amp;<br><em>Certifications</em></h2>
+  </div>
+  <div class="cert-list">
+    <div class="cert-item reveal">
+      <div class="cert-dot"></div>
+      <div class="cert-body">
+        <p class="cert-title">May It Please The Court: The Case Concerning the Craft of Jessup Advocacy</p>
+        <p class="cert-org">Jessup Bangladesh · 6th Jessup Workshop</p>
+        <p class="cert-date">December 2025</p>
+      </div>
+    </div>
+    <div class="cert-item reveal reveal-delay-1">
+      <div class="cert-dot"></div>
+      <div class="cert-body">
+        <p class="cert-title">AI and Digital Transformation in Government</p>
+        <p class="cert-org">University of Oxford — Saïd Business School</p>
+        <p class="cert-date">January 2026</p>
+      </div>
+    </div>
+    <div class="cert-item reveal reveal-delay-2">
+      <div class="cert-dot"></div>
+      <div class="cert-body">
+        <p class="cert-title">Biodiversity Finance: Designing and Implementing Finance Plans for Nature</p>
+        <p class="cert-org">BIOFIN — UNDP Biodiversity Finance Initiative</p>
+        <p class="cert-date">November 2025</p>
+      </div>
+    </div>
+    <div class="cert-item reveal reveal-delay-3">
+      <div class="cert-dot"></div>
+      <div class="cert-body">
+        <p class="cert-title">Circular Economy: Increasing Resource Efficiency and Designing Out Waste</p>
+        <p class="cert-org">Asian Development Bank Institute</p>
+        <p class="cert-date">November 2025</p>
+      </div>
+    </div>
+    <div class="cert-item reveal">
+      <div class="cert-dot"></div>
+      <div class="cert-body">
+        <p class="cert-title">Online Training Round — Psycoach Summer Challenge 2025</p>
+        <p class="cert-org">PsyCoach Bangladesh</p>
+        <p class="cert-date">August 2025</p>
+      </div>
+    </div>
+    <div class="cert-item reveal reveal-delay-1">
+      <div class="cert-dot"></div>
+      <div class="cert-body">
+        <p class="cert-title">OMLAS Global Training Session</p>
+        <p class="cert-org">One Million Leaders Asia (OMLAS)</p>
+        <p class="cert-date">2025</p>
+      </div>
+    </div>
+    <div class="cert-item reveal reveal-delay-2">
+      <div class="cert-dot"></div>
+      <div class="cert-body">
+        <p class="cert-title">Exploring Mootology: A Day of Mastering Mooting</p>
+        <p class="cert-org">JKKNIU Moot Court Society</p>
+        <p class="cert-date">2022</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ACTIVITIES -->
+<section id="activities">
+  <div class="section-header reveal">
+    <p class="section-tag">Involvement</p>
+    <h2 class="section-title">Co-curricular &amp;<br><em>Voluntary Work</em></h2>
+  </div>
+  <div class="act-grid">
+    <div class="act-item reveal">
+      <p class="act-role">General Secretary</p>
+      <p class="act-org">Chess Club, JKKNIU</p>
+      <p class="act-period">March 2024 — Present</p>
+    </div>
+    <div class="act-item reveal reveal-delay-1">
+      <p class="act-role">Executive Member</p>
+      <p class="act-org">Moot Court Society, JKKNIU</p>
+      <p class="act-period">August 2024 — Present</p>
+    </div>
+    <div class="act-item reveal reveal-delay-2">
+      <p class="act-role">Organising Secretary</p>
+      <p class="act-org">Save The Tomorrow, JKKNIU</p>
+      <p class="act-period">April 2023 — Present</p>
+    </div>
+    <div class="act-item reveal reveal-delay-3">
+      <p class="act-role">Fellow</p>
+      <p class="act-org">One Million Leaders Asia</p>
+      <p class="act-period">July 2025 — Present</p>
+    </div>
+    <div class="act-item reveal">
+      <p class="act-role">Campus Ambassador</p>
+      <p class="act-org">Society for Critical Legal Studies — Bangladesh</p>
+      <p class="act-period">May 2025 — Present</p>
+    </div>
+    <div class="act-item reveal reveal-delay-1">
+      <p class="act-role">Campus Ambassador</p>
+      <p class="act-org">Workplace Skills Development Academy, New Zealand</p>
+      <p class="act-period">June 2025 — Present</p>
+    </div>
+    <div class="act-item reveal reveal-delay-2">
+      <p class="act-role">Campus Ambassador</p>
+      <p class="act-org">BPO Summit Bangladesh</p>
+      <p class="act-period">June 2025 — Present</p>
+    </div>
+    <div class="act-item reveal reveal-delay-3">
+      <p class="act-role">Volunteer Lead</p>
+      <p class="act-org">National School Chess Competition — Divisional Round</p>
+      <p class="act-period">28 May 2025</p>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-header reveal" style="margin-bottom:2rem">
+      <p class="section-tag">Get in Touch</p>
+      <h2 class="section-title">Open to<br><em>Collaboration</em></h2>
+    </div>
+    <p class="contact-tagline reveal">Whether for research collaboration, academic discourse, moot court, or legal mentorship — I would be glad to connect.</p>
+    <div class="contact-links reveal">
+      <a href="mailto:ahossainshihab@gmail.com" class="contact-link">✉ ahossainshihab@gmail.com</a>
+      <a href="tel:+8801726422900" class="contact-link">✆ +880 1726 422 900</a>
+      <a href="https://linkedin.com/in/abirhs" class="contact-link" target="_blank">⊞ LinkedIn: abirhs</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>© 2026 <span>Md. Abir Hossain Shihab</span>. All rights reserved.</div>
+  <div>LL.M. Candidate · Jatiya Kabi Kazi Nazrul Islam University</div>
+</footer>
+
+<script>
+// Navbar scroll effect
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Intersection Observer for reveal animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
